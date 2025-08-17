@@ -1,1 +1,1187 @@
-{"openapi": "3.1.0", "info": {"title": "Caret AI Backend API", "version": "1.0.0", "description": "Backend API for Caret AI Chrome Extension"}, "paths": {"/api/auth/create": {"post": {"operationId": "authentication_views_create_freemium_user", "summary": "Create Freemium User", "parameters": [], "responses": {"200": {"description": "OK", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/AuthResponseSchema"}}}}}, "description": "Create a freemium user with no registration required", "tags": ["Authentication"], "requestBody": {"content": {"application/json": {"schema": {"$ref": "#/components/schemas/UserCreateSchema"}}}, "required": true}}}, "/api/auth/register": {"post": {"operationId": "authentication_views_register_user", "summary": "Register User", "parameters": [], "responses": {"200": {"description": "OK", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/AuthResponseSchema"}}}}}, "description": "Register a new user with email and password", "tags": ["Authentication"], "requestBody": {"content": {"application/json": {"schema": {"$ref": "#/components/schemas/UserCreateSchema"}}}, "required": true}}}, "/api/auth/login": {"post": {"operationId": "authentication_views_login_user", "summary": "Login User", "parameters": [], "responses": {"200": {"description": "OK", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/AuthResponseSchema"}}}}}, "description": "Login with email and password", "tags": ["Authentication"], "requestBody": {"content": {"application/json": {"schema": {"$ref": "#/components/schemas/UserLoginSchema"}}}, "required": true}}}, "/api/auth/me": {"get": {"operationId": "authentication_views_get_current_user", "summary": "Get Current User", "parameters": [], "responses": {"200": {"description": "OK", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/UserResponseSchema"}}}}}, "description": "Get current user information", "tags": ["User"], "security": [{"BearerTokenAuth": []}]}, "put": {"operationId": "authentication_views_update_current_user", "summary": "Update Current User", "parameters": [], "responses": {"200": {"description": "OK", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/UserResponseSchema"}}}}}, "description": "Update current user information", "tags": ["User"], "requestBody": {"content": {"application/json": {"schema": {"$ref": "#/components/schemas/UserUpdateSchema"}}}, "required": true}, "security": [{"BearerTokenAuth": []}]}}, "/api/auth/me/credits": {"get": {"operationId": "authentication_views_get_credit_balance", "summary": "Get Credit Balance", "parameters": [], "responses": {"200": {"description": "OK", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/CreditBalanceResponseSchema"}}}}}, "description": "Get current user's credit balance", "tags": ["Credits"], "security": [{"BearerTokenAuth": []}]}}, "/api/auth/me/settings": {"get": {"operationId": "authentication_views_get_user_settings", "summary": "Get User Settings", "parameters": [], "responses": {"200": {"description": "OK", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/UserSettingsResponseSchema"}}}}}, "description": "Get current user's settings", "tags": ["Settings"], "security": [{"BearerTokenAuth": []}]}, "put": {"operationId": "authentication_views_update_user_settings", "summary": "Update User Settings", "parameters": [], "responses": {"200": {"description": "OK", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/UserSettingsResponseSchema"}}}}}, "description": "Update current user's settings", "tags": ["Settings"], "requestBody": {"content": {"application/json": {"schema": {"$ref": "#/components/schemas/UserSettingsUpdateSchema"}}}, "required": true}, "security": [{"BearerTokenAuth": []}]}}, "/api/auth/tokens": {"post": {"operationId": "authentication_views_create_api_token", "summary": "Create Api Token", "parameters": [], "responses": {"200": {"description": "OK", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/TokenResponseSchema"}}}}}, "description": "Create a new API token", "tags": ["Tokens"], "requestBody": {"content": {"application/json": {"schema": {"$ref": "#/components/schemas/TokenCreateSchema"}}}, "required": true}, "security": [{"BearerTokenAuth": []}]}, "get": {"operationId": "authentication_views_list_api_tokens", "summary": "List Api Tokens", "parameters": [], "responses": {"200": {"description": "OK", "content": {"application/json": {"schema": {"items": {"additionalProperties": true, "type": "object"}, "title": "Response", "type": "array"}}}}}, "description": "List user's API tokens (without token values)", "tags": ["Tokens"], "security": [{"BearerTokenAuth": []}]}}, "/api/payments/packages": {"get": {"operationId": "payments_views_list_credit_packages", "summary": "List Credit Packages", "parameters": [], "responses": {"200": {"description": "OK", "content": {"application/json": {"schema": {"items": {"$ref": "#/components/schemas/CreditPackageResponseSchema"}, "title": "Response", "type": "array"}}}}}, "description": "List available credit packages", "tags": ["Payments"]}}, "/api/payments/sessions": {"post": {"operationId": "payments_views_create_payment_session", "summary": "Create Payment Session", "parameters": [], "responses": {"200": {"description": "OK", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/PaymentSessionResponseSchema"}}}}}, "description": "Create a Stripe checkout session for purchasing credits", "tags": ["Payments"], "requestBody": {"content": {"application/json": {"schema": {"$ref": "#/components/schemas/CreatePaymentSessionSchema"}}}, "required": true}, "security": [{"BearerTokenAuth": []}]}}, "/api/payments/sessions/{session_id}/status": {"get": {"operationId": "payments_views_get_payment_session_status", "summary": "Get Payment Session Status", "parameters": [{"in": "path", "name": "session_id", "schema": {"title": "Session Id", "type": "string"}, "required": true}], "responses": {"200": {"description": "OK", "content": {"application/json": {"schema": {"additionalProperties": true, "title": "Response", "type": "object"}}}}}, "description": "Get payment session status", "tags": ["Payments"], "security": [{"BearerTokenAuth": []}]}}, "/api/payments/webhook": {"post": {"operationId": "payments_views_stripe_webhook", "summary": "Stripe Webhook", "parameters": [], "responses": {"200": {"description": "OK"}}, "description": "Handle Stripe webhook events", "tags": ["Payments"]}}, "/api/payments/transactions": {"get": {"operationId": "payments_views_list_credit_transactions", "summary": "List Credit Transactions", "parameters": [], "responses": {"200": {"description": "OK", "content": {"application/json": {"schema": {"items": {"$ref": "#/components/schemas/CreditTransactionResponseSchema"}, "title": "Response", "type": "array"}}}}}, "description": "List user's credit transactions", "tags": ["Payments"], "security": [{"BearerTokenAuth": []}]}}, "/api/ai/suggest": {"post": {"operationId": "ai_suggestions_views_get_ai_suggestions", "summary": "Get Ai Suggestions", "parameters": [], "responses": {"200": {"description": "OK", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/SuggestionResponseSchema"}}}}}, "description": "Get AI suggestions for code (placeholder implementation)", "tags": ["AI Suggestions"], "requestBody": {"content": {"application/json": {"schema": {"$ref": "#/components/schemas/SuggestionRequestSchema"}}}, "required": true}, "security": [{"BearerTokenAuth": []}]}}, "/api/ai/history": {"get": {"operationId": "ai_suggestions_views_get_suggestion_history", "summary": "Get Suggestion History", "parameters": [], "responses": {"200": {"description": "OK", "content": {"application/json": {"schema": {"items": {"$ref": "#/components/schemas/SuggestionHistorySchema"}, "title": "Response", "type": "array"}}}}}, "description": "Get user's AI suggestion history", "tags": ["AI Suggestions"], "security": [{"BearerTokenAuth": []}]}}}, "components": {"schemas": {"AuthResponseSchema": {"properties": {"user": {"$ref": "#/components/schemas/UserResponseSchema"}, "token": {"title": "Token", "type": "string"}, "message": {"title": "Message", "type": "string"}}, "required": ["user", "token", "message"], "title": "AuthResponseSchema", "type": "object"}, "UserResponseSchema": {"properties": {"id": {"format": "uuid", "title": "Id", "type": "string"}, "email": {"anyOf": [{"type": "string"}, {"type": "null"}], "title": "Email"}, "name": {"anyOf": [{"type": "string"}, {"type": "null"}], "title": "Name"}, "credit_balance": {"anyOf": [{"type": "number"}, {"type": "string"}], "title": "Credit Balance"}, "is_freemium": {"title": "Is Freemium", "type": "boolean"}, "created_at": {"format": "date-time", "title": "Created At", "type": "string"}}, "required": ["id", "email", "name", "credit_balance", "is_freemium", "created_at"], "title": "UserResponseSchema", "type": "object"}, "UserCreateSchema": {"properties": {"email": {"anyOf": [{"format": "email", "type": "string"}, {"type": "null"}], "title": "Email"}, "name": {"anyOf": [{"type": "string"}, {"type": "null"}], "title": "Name"}, "password": {"anyOf": [{"type": "string"}, {"type": "null"}], "title": "Password"}}, "title": "UserCreateSchema", "type": "object"}, "UserLoginSchema": {"properties": {"email": {"format": "email", "title": "Email", "type": "string"}, "password": {"title": "Password", "type": "string"}}, "required": ["email", "password"], "title": "UserLoginSchema", "type": "object"}, "UserUpdateSchema": {"properties": {"email": {"anyOf": [{"format": "email", "type": "string"}, {"type": "null"}], "title": "Email"}, "name": {"anyOf": [{"type": "string"}, {"type": "null"}], "title": "Name"}}, "title": "UserUpdateSchema", "type": "object"}, "CreditBalanceResponseSchema": {"properties": {"credit_balance": {"anyOf": [{"type": "number"}, {"type": "string"}], "title": "Credit Balance"}, "last_updated": {"format": "date-time", "title": "Last Updated", "type": "string"}}, "required": ["credit_balance", "last_updated"], "title": "CreditBalanceResponseSchema", "type": "object"}, "UserSettingsResponseSchema": {"properties": {"theme": {"title": "Theme", "type": "string"}, "language": {"title": "Language", "type": "string"}, "notifications_enabled": {"title": "Notifications Enabled", "type": "boolean"}, "ai_model_preference": {"title": "Ai Model Preference", "type": "string"}, "max_suggestions_per_request": {"title": "Max Suggestions Per Request", "type": "integer"}}, "required": ["theme", "language", "notifications_enabled", "ai_model_preference", "max_suggestions_per_request"], "title": "UserSettingsResponseSchema", "type": "object"}, "UserSettingsUpdateSchema": {"properties": {"theme": {"anyOf": [{"type": "string"}, {"type": "null"}], "title": "Theme"}, "language": {"anyOf": [{"type": "string"}, {"type": "null"}], "title": "Language"}, "notifications_enabled": {"anyOf": [{"type": "boolean"}, {"type": "null"}], "title": "Notifications Enabled"}, "ai_model_preference": {"anyOf": [{"type": "string"}, {"type": "null"}], "title": "Ai Model Preference"}, "max_suggestions_per_request": {"anyOf": [{"type": "integer"}, {"type": "null"}], "title": "Max Suggestions Per Request"}}, "title": "UserSettingsUpdateSchema", "type": "object"}, "TokenResponseSchema": {"properties": {"token": {"title": "Token", "type": "string"}, "name": {"title": "Name", "type": "string"}, "created_at": {"format": "date-time", "title": "Created At", "type": "string"}, "expires_at": {"anyOf": [{"format": "date-time", "type": "string"}, {"type": "null"}], "title": "Expires At"}}, "required": ["token", "name", "created_at", "expires_at"], "title": "TokenResponseSchema", "type": "object"}, "TokenCreateSchema": {"properties": {"name": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": "API Token", "title": "Name"}, "expires_days": {"anyOf": [{"type": "integer"}, {"type": "null"}], "title": "Expires Days"}}, "title": "TokenCreateSchema", "type": "object"}, "CreditPackageResponseSchema": {"properties": {"id": {"title": "Id", "type": "integer"}, "name": {"title": "Name", "type": "string"}, "credits": {"title": "Credits", "type": "integer"}, "price_cents": {"title": "Price Cents", "type": "integer"}, "price_dollars": {"title": "Price Dollars", "type": "number"}, "currency": {"title": "Currency", "type": "string"}}, "required": ["id", "name", "credits", "price_cents", "price_dollars", "currency"], "title": "CreditPackageResponseSchema", "type": "object"}, "PaymentSessionResponseSchema": {"properties": {"session_id": {"format": "uuid", "title": "Session Id", "type": "string"}, "stripe_session_id": {"title": "Stripe Session Id", "type": "string"}, "checkout_url": {"title": "Checkout Url", "type": "string"}, "status": {"title": "Status", "type": "string"}}, "required": ["session_id", "stripe_session_id", "checkout_url", "status"], "title": "PaymentSessionResponseSchema", "type": "object"}, "CreatePaymentSessionSchema": {"properties": {"credit_package_id": {"title": "Credit Package Id", "type": "integer"}, "success_url": {"title": "Success Url", "type": "string"}, "cancel_url": {"title": "Cancel Url", "type": "string"}}, "required": ["credit_package_id", "success_url", "cancel_url"], "title": "CreatePaymentSessionSchema", "type": "object"}, "CreditTransactionResponseSchema": {"properties": {"id": {"format": "uuid", "title": "Id", "type": "string"}, "transaction_type": {"title": "Transaction Type", "type": "string"}, "amount": {"anyOf": [{"type": "number"}, {"type": "string"}], "title": "Amount"}, "description": {"title": "Description", "type": "string"}, "created_at": {"format": "date-time", "title": "Created At", "type": "string"}}, "required": ["id", "transaction_type", "amount", "description", "created_at"], "title": "CreditTransactionResponseSchema", "type": "object"}, "SuggestionResponseSchema": {"properties": {"id": {"format": "uuid", "title": "Id", "type": "string"}, "suggestions": {"items": {"type": "string"}, "title": "Suggestions", "type": "array"}, "model_used": {"title": "Model Used", "type": "string"}, "tokens_used": {"title": "Tokens Used", "type": "integer"}, "cost_credits": {"title": "Cost Credits", "type": "number"}, "processing_time_ms": {"title": "Processing Time Ms", "type": "integer"}}, "required": ["id", "suggestions", "model_used", "tokens_used", "cost_credits", "processing_time_ms"], "title": "SuggestionResponseSchema", "type": "object"}, "SuggestionRequestSchema": {"properties": {"prompt": {"title": "Prompt", "type": "string"}, "context": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": "", "title": "Context"}, "model_preference": {"anyOf": [{"type": "string"}, {"type": "null"}], "title": "Model Preference"}, "max_suggestions": {"anyOf": [{"type": "integer"}, {"type": "null"}], "default": 5, "title": "Max Suggestions"}}, "required": ["prompt"], "title": "SuggestionRequestSchema", "type": "object"}, "SuggestionHistorySchema": {"properties": {"id": {"format": "uuid", "title": "Id", "type": "string"}, "prompt": {"title": "Prompt", "type": "string"}, "model_used": {"title": "Model Used", "type": "string"}, "tokens_used": {"title": "Tokens Used", "type": "integer"}, "cost_credits": {"title": "Cost Credits", "type": "number"}, "created_at": {"format": "date-time", "title": "Created At", "type": "string"}}, "required": ["id", "prompt", "model_used", "tokens_used", "cost_credits", "created_at"], "title": "SuggestionHistorySchema", "type": "object"}}, "securitySchemes": {"BearerTokenAuth": {"type": "http", "scheme": "bearer"}}}, "servers": []}
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Caret AI Backend API",
+    "version": "1.0.0",
+    "description": "Backend API for Caret AI Chrome Extension"
+  },
+  "paths": {
+    "/api/auth/create": {
+      "post": {
+        "operationId": "authentication_views_create_freemium_user",
+        "summary": "Create Freemium User",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthResponseSchema"
+                }
+              }
+            }
+          }
+        },
+        "description": "Create a freemium user with no registration required",
+        "tags": [
+          "Authentication"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UserCreateSchema"
+              }
+            }
+          },
+          "required": true
+        }
+      }
+    },
+    "/api/auth/register": {
+      "post": {
+        "operationId": "authentication_views_register_user",
+        "summary": "Register User",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthResponseSchema"
+                }
+              }
+            }
+          }
+        },
+        "description": "Register a new user with email and password",
+        "tags": [
+          "Authentication"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UserCreateSchema"
+              }
+            }
+          },
+          "required": true
+        }
+      }
+    },
+    "/api/auth/login": {
+      "post": {
+        "operationId": "authentication_views_login_user",
+        "summary": "Login User",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthResponseSchema"
+                }
+              }
+            }
+          }
+        },
+        "description": "Login with email and password",
+        "tags": [
+          "Authentication"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UserLoginSchema"
+              }
+            }
+          },
+          "required": true
+        }
+      }
+    },
+    "/api/auth/me": {
+      "get": {
+        "operationId": "authentication_views_get_current_user",
+        "summary": "Get Current User",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserResponseSchema"
+                }
+              }
+            }
+          }
+        },
+        "description": "Get current user information",
+        "tags": [
+          "User"
+        ],
+        "security": [
+          {
+            "BearerTokenAuth": []
+          }
+        ]
+      },
+      "put": {
+        "operationId": "authentication_views_update_current_user",
+        "summary": "Update Current User",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserResponseSchema"
+                }
+              }
+            }
+          }
+        },
+        "description": "Update current user information",
+        "tags": [
+          "User"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UserUpdateSchema"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "BearerTokenAuth": []
+          }
+        ]
+      }
+    },
+    "/api/auth/me/credits": {
+      "get": {
+        "operationId": "authentication_views_get_credit_balance",
+        "summary": "Get Credit Balance",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreditBalanceResponseSchema"
+                }
+              }
+            }
+          }
+        },
+        "description": "Get current user's credit balance",
+        "tags": [
+          "Credits"
+        ],
+        "security": [
+          {
+            "BearerTokenAuth": []
+          }
+        ]
+      }
+    },
+    "/api/auth/me/settings": {
+      "get": {
+        "operationId": "authentication_views_get_user_settings",
+        "summary": "Get User Settings",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserSettingsResponseSchema"
+                }
+              }
+            }
+          }
+        },
+        "description": "Get current user's settings",
+        "tags": [
+          "Settings"
+        ],
+        "security": [
+          {
+            "BearerTokenAuth": []
+          }
+        ]
+      },
+      "put": {
+        "operationId": "authentication_views_update_user_settings",
+        "summary": "Update User Settings",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserSettingsResponseSchema"
+                }
+              }
+            }
+          }
+        },
+        "description": "Update current user's settings",
+        "tags": [
+          "Settings"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UserSettingsUpdateSchema"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "BearerTokenAuth": []
+          }
+        ]
+      }
+    },
+    "/api/auth/tokens": {
+      "post": {
+        "operationId": "authentication_views_create_api_token",
+        "summary": "Create Api Token",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TokenResponseSchema"
+                }
+              }
+            }
+          }
+        },
+        "description": "Create a new API token",
+        "tags": [
+          "Tokens"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TokenCreateSchema"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "BearerTokenAuth": []
+          }
+        ]
+      },
+      "get": {
+        "operationId": "authentication_views_list_api_tokens",
+        "summary": "List Api Tokens",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "additionalProperties": true,
+                    "type": "object"
+                  },
+                  "title": "Response",
+                  "type": "array"
+                }
+              }
+            }
+          }
+        },
+        "description": "List user's API tokens (without token values)",
+        "tags": [
+          "Tokens"
+        ],
+        "security": [
+          {
+            "BearerTokenAuth": []
+          }
+        ]
+      }
+    },
+    "/api/payments/packages": {
+      "get": {
+        "operationId": "payments_views_list_credit_packages",
+        "summary": "List Credit Packages",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/CreditPackageResponseSchema"
+                  },
+                  "title": "Response",
+                  "type": "array"
+                }
+              }
+            }
+          }
+        },
+        "description": "List available credit packages",
+        "tags": [
+          "Payments"
+        ]
+      }
+    },
+    "/api/payments/sessions": {
+      "post": {
+        "operationId": "payments_views_create_payment_session",
+        "summary": "Create Payment Session",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaymentSessionResponseSchema"
+                }
+              }
+            }
+          }
+        },
+        "description": "Create a Stripe checkout session for purchasing credits",
+        "tags": [
+          "Payments"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreatePaymentSessionSchema"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "BearerTokenAuth": []
+          }
+        ]
+      }
+    },
+    "/api/payments/sessions/{session_id}/status": {
+      "get": {
+        "operationId": "payments_views_get_payment_session_status",
+        "summary": "Get Payment Session Status",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "session_id",
+            "schema": {
+              "title": "Session Id",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response",
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "description": "Get payment session status",
+        "tags": [
+          "Payments"
+        ],
+        "security": [
+          {
+            "BearerTokenAuth": []
+          }
+        ]
+      }
+    },
+    "/api/payments/webhook": {
+      "post": {
+        "operationId": "payments_views_stripe_webhook",
+        "summary": "Stripe Webhook",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "description": "Handle Stripe webhook events",
+        "tags": [
+          "Payments"
+        ]
+      }
+    },
+    "/api/payments/transactions": {
+      "get": {
+        "operationId": "payments_views_list_credit_transactions",
+        "summary": "List Credit Transactions",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/CreditTransactionResponseSchema"
+                  },
+                  "title": "Response",
+                  "type": "array"
+                }
+              }
+            }
+          }
+        },
+        "description": "List user's credit transactions",
+        "tags": [
+          "Payments"
+        ],
+        "security": [
+          {
+            "BearerTokenAuth": []
+          }
+        ]
+      }
+    },
+    "/api/ai/suggest": {
+      "post": {
+        "operationId": "ai_suggestions_views_get_ai_suggestions",
+        "summary": "Get Ai Suggestions",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuggestionResponseSchema"
+                }
+              }
+            }
+          }
+        },
+        "description": "Get AI suggestions for code and save to history",
+        "tags": [
+          "AI Suggestions"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SuggestionRequestSchema"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "BearerTokenAuth": []
+          }
+        ]
+      }
+    },
+    "/api/ai/history": {
+      "get": {
+        "operationId": "ai_suggestions_views_get_suggestion_history",
+        "summary": "Get Suggestion History",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/SuggestionHistorySchema"
+                  },
+                  "title": "Response",
+                  "type": "array"
+                }
+              }
+            }
+          }
+        },
+        "description": "Get user's AI suggestion history",
+        "tags": [
+          "AI Suggestions"
+        ],
+        "security": [
+          {
+            "BearerTokenAuth": []
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AuthResponseSchema": {
+        "properties": {
+          "user": {
+            "$ref": "#/components/schemas/UserResponseSchema"
+          },
+          "token": {
+            "title": "Token",
+            "type": "string"
+          },
+          "message": {
+            "title": "Message",
+            "type": "string"
+          }
+        },
+        "required": [
+          "user",
+          "token",
+          "message"
+        ],
+        "title": "AuthResponseSchema",
+        "type": "object"
+      },
+      "UserResponseSchema": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "email": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Email"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "credit_balance": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Credit Balance"
+          },
+          "is_freemium": {
+            "title": "Is Freemium",
+            "type": "boolean"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "email",
+          "name",
+          "credit_balance",
+          "is_freemium",
+          "created_at"
+        ],
+        "title": "UserResponseSchema",
+        "type": "object"
+      },
+      "UserCreateSchema": {
+        "properties": {
+          "email": {
+            "anyOf": [
+              {
+                "format": "email",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Email"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "password": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Password"
+          }
+        },
+        "title": "UserCreateSchema",
+        "type": "object"
+      },
+      "UserLoginSchema": {
+        "properties": {
+          "email": {
+            "format": "email",
+            "title": "Email",
+            "type": "string"
+          },
+          "password": {
+            "title": "Password",
+            "type": "string"
+          }
+        },
+        "required": [
+          "email",
+          "password"
+        ],
+        "title": "UserLoginSchema",
+        "type": "object"
+      },
+      "UserUpdateSchema": {
+        "properties": {
+          "email": {
+            "anyOf": [
+              {
+                "format": "email",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Email"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          }
+        },
+        "title": "UserUpdateSchema",
+        "type": "object"
+      },
+      "CreditBalanceResponseSchema": {
+        "properties": {
+          "credit_balance": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Credit Balance"
+          },
+          "last_updated": {
+            "format": "date-time",
+            "title": "Last Updated",
+            "type": "string"
+          }
+        },
+        "required": [
+          "credit_balance",
+          "last_updated"
+        ],
+        "title": "CreditBalanceResponseSchema",
+        "type": "object"
+      },
+      "UserSettingsResponseSchema": {
+        "properties": {
+          "theme": {
+            "title": "Theme",
+            "type": "string"
+          },
+          "language": {
+            "title": "Language",
+            "type": "string"
+          },
+          "notifications_enabled": {
+            "title": "Notifications Enabled",
+            "type": "boolean"
+          },
+          "ai_model_preference": {
+            "title": "Ai Model Preference",
+            "type": "string"
+          },
+          "max_suggestions_per_request": {
+            "title": "Max Suggestions Per Request",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "theme",
+          "language",
+          "notifications_enabled",
+          "ai_model_preference",
+          "max_suggestions_per_request"
+        ],
+        "title": "UserSettingsResponseSchema",
+        "type": "object"
+      },
+      "UserSettingsUpdateSchema": {
+        "properties": {
+          "theme": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Theme"
+          },
+          "language": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Language"
+          },
+          "notifications_enabled": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notifications Enabled"
+          },
+          "ai_model_preference": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ai Model Preference"
+          },
+          "max_suggestions_per_request": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Suggestions Per Request"
+          }
+        },
+        "title": "UserSettingsUpdateSchema",
+        "type": "object"
+      },
+      "TokenResponseSchema": {
+        "properties": {
+          "token": {
+            "title": "Token",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "expires_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expires At"
+          }
+        },
+        "required": [
+          "token",
+          "name",
+          "created_at",
+          "expires_at"
+        ],
+        "title": "TokenResponseSchema",
+        "type": "object"
+      },
+      "TokenCreateSchema": {
+        "properties": {
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": "API Token",
+            "title": "Name"
+          },
+          "expires_days": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expires Days"
+          }
+        },
+        "title": "TokenCreateSchema",
+        "type": "object"
+      },
+      "CreditPackageResponseSchema": {
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "credits": {
+            "title": "Credits",
+            "type": "integer"
+          },
+          "price_cents": {
+            "title": "Price Cents",
+            "type": "integer"
+          },
+          "price_dollars": {
+            "title": "Price Dollars",
+            "type": "number"
+          },
+          "currency": {
+            "title": "Currency",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "credits",
+          "price_cents",
+          "price_dollars",
+          "currency"
+        ],
+        "title": "CreditPackageResponseSchema",
+        "type": "object"
+      },
+      "PaymentSessionResponseSchema": {
+        "properties": {
+          "session_id": {
+            "format": "uuid",
+            "title": "Session Id",
+            "type": "string"
+          },
+          "stripe_session_id": {
+            "title": "Stripe Session Id",
+            "type": "string"
+          },
+          "checkout_url": {
+            "title": "Checkout Url",
+            "type": "string"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "session_id",
+          "stripe_session_id",
+          "checkout_url",
+          "status"
+        ],
+        "title": "PaymentSessionResponseSchema",
+        "type": "object"
+      },
+      "CreatePaymentSessionSchema": {
+        "properties": {
+          "credit_package_id": {
+            "title": "Credit Package Id",
+            "type": "integer"
+          },
+          "success_url": {
+            "title": "Success Url",
+            "type": "string"
+          },
+          "cancel_url": {
+            "title": "Cancel Url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "credit_package_id",
+          "success_url",
+          "cancel_url"
+        ],
+        "title": "CreatePaymentSessionSchema",
+        "type": "object"
+      },
+      "CreditTransactionResponseSchema": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "transaction_type": {
+            "title": "Transaction Type",
+            "type": "string"
+          },
+          "amount": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Amount"
+          },
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "transaction_type",
+          "amount",
+          "description",
+          "created_at"
+        ],
+        "title": "CreditTransactionResponseSchema",
+        "type": "object"
+      },
+      "SuggestionResponseSchema": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "suggestions": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Suggestions",
+            "type": "array"
+          },
+          "model_used": {
+            "title": "Model Used",
+            "type": "string"
+          },
+          "tokens_used": {
+            "title": "Tokens Used",
+            "type": "integer"
+          },
+          "cost_credits": {
+            "title": "Cost Credits",
+            "type": "number"
+          },
+          "processing_time_ms": {
+            "title": "Processing Time Ms",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "suggestions",
+          "model_used",
+          "tokens_used",
+          "cost_credits",
+          "processing_time_ms"
+        ],
+        "title": "SuggestionResponseSchema",
+        "type": "object"
+      },
+      "SuggestionRequestSchema": {
+        "properties": {
+          "prompt": {
+            "title": "Prompt",
+            "type": "string"
+          },
+          "context": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": "",
+            "title": "Context"
+          },
+          "model_preference": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model Preference"
+          },
+          "max_suggestions": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": 5,
+            "title": "Max Suggestions"
+          }
+        },
+        "required": [
+          "prompt"
+        ],
+        "title": "SuggestionRequestSchema",
+        "type": "object"
+      },
+      "SuggestionHistorySchema": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "prompt": {
+            "title": "Prompt",
+            "type": "string"
+          },
+          "model_used": {
+            "title": "Model Used",
+            "type": "string"
+          },
+          "tokens_used": {
+            "title": "Tokens Used",
+            "type": "integer"
+          },
+          "cost_credits": {
+            "title": "Cost Credits",
+            "type": "number"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "prompt",
+          "model_used",
+          "tokens_used",
+          "cost_credits",
+          "created_at"
+        ],
+        "title": "SuggestionHistorySchema",
+        "type": "object"
+      }
+    },
+    "securitySchemes": {
+      "BearerTokenAuth": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  },
+  "servers": []
+}
